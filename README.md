@@ -38,3 +38,34 @@ Documentation:
 - [Presentation Guide & Defense Prep](./course_project2_hotel_review_sentiment_analysis/PRESENTATION_GUIDE.md)
 - [Annotation Notes & Multi-Agent Audit](./course_project2_hotel_review_sentiment_analysis/labels_final_2000_v4_mlp_notes.md)
 - [MLP Optimization & Ablation Report](./course_project2_hotel_review_sentiment_analysis/experiments/mlp_optimization_analysis.md)
+
+---
+
+### [📁 Project 3: Classroom Head Detection (`course_project3_classroom_head_detection`)](./course_project3_classroom_head_detection/)
+An end-to-end **object detection** project on a 1,300-image classroom dataset — annotate, audit, evaluate, fine-tune, compare:
+- **Starting detector** (YOLOv8n, 3.01M params): Precision **78.91%** but Recall only **24.47%** — the general-scene checkpoint almost ignores back-row heads.
+- **Classroom fine-tuned champion**: Recall **86.96%**, AP50 **88.13%**, AP50:95 **37.72%**, latency **47 ms/image** on Apple M4 (MPS).
+- **Annotation & inspection studio**: Flask + canvas app with zoom/pan, 8 resize handles, non-destructive label saving and YOLO export on port **5055**.
+- **Quality work**: automated integrity check over 38,031 boxes plus a 50-image hand audit (crowded / moderate / quiet / general scenes) with per-image evidence.
+
+Documentation:
+- [Project 3 README](./course_project3_classroom_head_detection/README.md)
+- [Presentation Guide & Defense Prep](./course_project3_classroom_head_detection/PRESENTATION_GUIDE.md)
+- [Model Comparison Table (Task 5)](./course_project3_classroom_head_detection/reports/model_comparison_results.md)
+- [Annotation Inspection Log (Task 2)](./course_project3_classroom_head_detection/reports/annotation_inspection_log.md)
+
+---
+
+### [📁 Project 4: LSTM Dynamic Multi-Asset Allocation (`course_project4_lstm_asset_allocation`)](./course_project4_lstm_asset_allocation/)
+An LSTM return-forecasting pipeline turned into a live portfolio-allocation API across 7 U.S. ETFs + CASH:
+- **Features & model**: 88 causal technical/macro features, 21-day purged chronological splits, PyTorch `MultiAssetLSTM`.
+- **Allocation**: regime- and shock-aware rule engine producing non-negative weights that sum to 1.
+- **Public replay 2021–2023** ($10,000 start): LSTM strategy **$33,169.77 / +231.70%**, CAGR **49.45%**, annualized vol **13.26%**, max drawdown **−7.12%** — versus QQQ buy & hold at **+33.84%** with a **−35.12%** drawdown.
+- **Serving**: FastAPI `POST /predict` on a 252-row window, plus `POST /predict-alternative` (non-neural dual momentum) and a frozen PPO RL endpoint.
+- **Extra stages**: 8-model specialist ensemble (Stage 7), expanding walk-forward engine (Stage 8), and delayed-execution backtesting on port **8744 / 8745**.
+
+Documentation:
+- [Project 4 README](./course_project4_lstm_asset_allocation/README.md)
+- [Presentation Guide & Defense Prep](./course_project4_lstm_asset_allocation/PRESENTATION_GUIDE.md)
+- [API Contract & Timing Rules](./course_project4_lstm_asset_allocation/API_CONTRACT.md)
+- [RL Backend Architecture](./course_project4_lstm_asset_allocation/RL_BACKEND.md)
