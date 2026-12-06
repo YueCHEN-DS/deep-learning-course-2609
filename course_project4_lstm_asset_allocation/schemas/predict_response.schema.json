@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PortfolioPredictionResponse",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "weights"
+  ],
+  "properties": {
+    "weights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "QQQ",
+        "SPY",
+        "IWM",
+        "IEF",
+        "TLT",
+        "GLD",
+        "SHY",
+        "CASH"
+      ],
+      "properties": {
+        "QQQ": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "SPY": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "IWM": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "IEF": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "TLT": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "GLD": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "SHY": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "CASH": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  }
+}

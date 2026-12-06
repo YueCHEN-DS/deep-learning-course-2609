@@ -1,0 +1,13 @@
+{
+  "request": {
+    "calibration_year": 2017,
+    "epochs": 30,
+    "fit_end_year": 2016,
+    "frame_sha256": "4983550fd989097cd4a0545b968011c231393420b69db822a8ca3e45695d12e4",
+    "history_len": 252,
+    "label_horizon": 21,
+    "seq_len": 60,
+    "training_protocol": 2
+  },
+  "request_sha256": "4494d08ef802275cd37b4186da243084cab7c0562fc3b7af331a5e016ab7cd4d"
+}

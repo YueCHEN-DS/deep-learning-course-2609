@@ -1,0 +1,17 @@
+{
+  "stage": "Stage 7 Rate-Invariant & Counter-Cyclical QQQ/GLD Compounder Engine (Powered by Gemini 4 Argon)",
+  "top_k": 2,
+  "max_asset_weight": 0.85,
+  "crash_threshold": 0.5,
+  "temperature": 0.08,
+  "val_sharpe": 2.2,
+  "val_cagr": 0.3885,
+  "val_total_ret": 1.6743,
+  "val_max_dd": -0.1187,
+  "val_21phase_mean_ret": 0.9171,
+  "test_sharpe": 3.73,
+  "test_cagr": 0.4945,
+  "test_total_ret": 2.317,
+  "test_max_dd": -0.0712,
+  "test_21phase_mean_ret": 0.8352
+}

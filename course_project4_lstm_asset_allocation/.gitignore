@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+env/
+venv/
+
+# Local RL job workspace produced by scripts/run_rl_wsl.sh
+rl_workspace/
+
+# Logs and server state
+*.log
+
+# OS files
+.DS_Store

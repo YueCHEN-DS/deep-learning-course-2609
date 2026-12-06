@@ -7,6 +7,11 @@ __pycache__/
 # Dataset (downloaded automatically on train)
 data/
 
+# Dataset (downloaded automatically on train) -- keep the rule root-level only,
+# Project 4 ships its public market data on purpose.
+!course_project4_lstm_asset_allocation/data/
+!course_project4_lstm_asset_allocation/data/**
+
 # OS files
 .DS_Store
 Thumbs.db

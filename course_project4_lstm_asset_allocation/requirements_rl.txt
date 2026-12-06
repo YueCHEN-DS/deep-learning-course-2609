@@ -1,0 +1,10 @@
+# Training only. The inference API uses its existing PyTorch/scikit-learn environment.
+# Install torch==2.11.0 from https://download.pytorch.org/whl/cu128 first on WSL.
+torch==2.11.0
+scikit-learn==1.8.0
+stable-baselines3==2.9.0
+gymnasium==1.2.3
+numpy>=1.26,<3
+pandas>=2,<4
+matplotlib>=3.8,<4
+seaborn>=0.13,<1

@@ -1,0 +1,49 @@
+{
+  "release": "student",
+  "public_start": "2005-01-03",
+  "public_end": "2023-12-29",
+  "rows": 4781,
+  "asset_symbols": [
+    "QQQ",
+    "SPY",
+    "IWM",
+    "IEF",
+    "TLT",
+    "GLD",
+    "SHY"
+  ],
+  "context_symbols": [
+    "VIX",
+    "IRX"
+  ],
+  "input_window_rows": 252,
+  "rebalancing_interval_trading_days": 21,
+  "initial_cash_usd": 10000,
+  "transaction_cost_bps": 0,
+  "cash_interest_rate": 0,
+  "hidden_price_rows_included": false,
+  "sha256": {
+    "API_CONTRACT.md": "dee39aec0b9cb4fe6996036add8f0bedb99f87af68bfe06e92a4e11d81c0c330",
+    "README.md": "0bc5dc366e45c5356e03393b2ccf2f89fbd9385749a388837e4a079d0350faf1",
+    "RL_BACKEND.md": "490582f2eb4cf85f643aa99f9099e553632340c0cea3c7f2b04dd659bf8f8892",
+    "data/README_DATA.md": "590414aec7d1ed35c3ffc77116b9b0cdd5872160bdda35374635ef7b961e27d6",
+    "data/asset_prices_adjusted.csv": "4f869ceb5b2e270559d8c07cb90608a67d1e61211a2d3926a9c076b35c47484a",
+    "data/market_context.csv": "db94390a409ff5a98fd25295de2dad710cd644f6e53018cae0b1759808114a5b",
+    "data/market_data.csv": "09e916785f44fb9c4c9356d8a1999baafd6481f6e8b4c7a05a72b1edb29ac274",
+    "data/market_data_public.xlsx": "f671d33bcefac7f2dd3b59de4f8a598c2dfcc41e7b805594ec7a02f9d67c893e",
+    "examples/sample_request_252.json": "c6d76c40378ef263b5a367f63d8d741c88e271322915ae8ee4257048c288321b",
+    "examples/sample_response.json": "3486a65ffea6ce994016734f7ab3c3924f4e54509bd192dbd7939dabb5e30e46",
+    "schemas/predict_request.schema.json": "bb3457152cb50c66ae72da338d6330796c7beb391d4af1ca55a002b2b718f542",
+    "schemas/predict_response.schema.json": "f38f7dda0994c03b750e24886b259c5d338496d9b04cb1cd0848ec71033fde26",
+    "starter/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "starter/requirements_api.txt": "7aa005a9b75f41bbf79838fd7d41946f3109b5a0461b2a85f0747a81440f0f4c",
+    "starter/server_template.py": "c4fc1ad1c2401540d3727bfcdfb77d3bce03489be0dce8475b3c2ab0cbd536db",
+    "starter/rl_server.py": "a3db256f0fa9212aa4a5fe8e8a8412b81a4fbebf7fa2f7b52c1c2459b288a321",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/test_contract.py": "74aa87c23c5a896ca1afe5f27d49e9257d51778dfb2c7207630428afa32311b9",
+    "tools/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tools/api_smoke_test.py": "99fe030120bdcc5aa4b0941e53468a95b5d2660b73df8f4748a5adabb3451548",
+    "tools/evaluate_quant_v8.py": "52c23d4662ceab1332f4bdbc6b059909bfd3f80801df1a18669dff3a62e87668",
+    "tools/export_rl_submission.py": "f45de80a9b23d6cd2c6cc31ff5996007b592a4cfecff376c8fa7cb0ced5075c6"
+  }
+}

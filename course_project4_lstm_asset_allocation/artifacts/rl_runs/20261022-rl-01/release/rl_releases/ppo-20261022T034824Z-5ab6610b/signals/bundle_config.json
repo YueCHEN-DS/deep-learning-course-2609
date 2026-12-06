@@ -1,0 +1,87 @@
+{
+  "assets": [
+    "QQQ",
+    "SPY",
+    "IWM",
+    "IEF",
+    "TLT",
+    "GLD",
+    "SHY"
+  ],
+  "calibration_year": 2017,
+  "epochs": 30,
+  "fit_end_year": 2016,
+  "frame_sha256": "4983550fd989097cd4a0545b968011c231393420b69db822a8ca3e45695d12e4",
+  "gate_calibration": {
+    "constant": 0.0,
+    "kind": "constant"
+  },
+  "history_len": 252,
+  "input_dim": 88,
+  "irx_fallback": 0.14,
+  "label_horizon": 21,
+  "neural_calibration": {
+    "GLD": {
+      "intercept": 1.1964184244394443e-05,
+      "slope": 0.43959873650154335
+    },
+    "IEF": {
+      "intercept": 0.0009020263112677943,
+      "slope": 0.27607755921041277
+    },
+    "IWM": {
+      "intercept": 0.021410646942648607,
+      "slope": -0.646128178731879
+    },
+    "QQQ": {
+      "intercept": 0.03566375182228253,
+      "slope": -0.36239466544760807
+    },
+    "SHY": {
+      "intercept": 0.0002291757935114,
+      "slope": -0.10569544996186502
+    },
+    "SPY": {
+      "intercept": 0.01532958557050111,
+      "slope": 0.07516840695425128
+    },
+    "TLT": {
+      "intercept": -0.001543570093729009,
+      "slope": 0.7943017030436563
+    }
+  },
+  "request_sha256": "4494d08ef802275cd37b4186da243084cab7c0562fc3b7af331a5e016ab7cd4d",
+  "seq_len": 60,
+  "tabular_calibration": {
+    "GLD": {
+      "intercept": 0.015173155848045034,
+      "slope": 0.41905884138525995
+    },
+    "IEF": {
+      "intercept": 0.0014833433111538388,
+      "slope": 0.13747262964492662
+    },
+    "IWM": {
+      "intercept": 0.013963784884549638,
+      "slope": 0.38744992581302656
+    },
+    "QQQ": {
+      "intercept": 0.021445425891614762,
+      "slope": 0.0716094086011626
+    },
+    "SHY": {
+      "intercept": -0.00037547408869901427,
+      "slope": 0.3873817918469944
+    },
+    "SPY": {
+      "intercept": 0.01651595306643647,
+      "slope": 0.23152539691137347
+    },
+    "TLT": {
+      "intercept": 0.005345583868915238,
+      "slope": 0.14588706856221959
+    }
+  },
+  "training_history_dir": "training_history",
+  "training_protocol": 2
+}

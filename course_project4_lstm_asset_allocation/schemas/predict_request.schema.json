@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PortfolioPredictionRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "as_of_date",
+    "history"
+  ],
+  "properties": {
+    "as_of_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "history": {
+      "type": "array",
+      "minItems": 252,
+      "maxItems": 252,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "QQQ",
+          "SPY",
+          "IWM",
+          "IEF",
+          "TLT",
+          "GLD",
+          "SHY",
+          "VIX",
+          "IRX"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "QQQ": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "SPY": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "IWM": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "IEF": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "TLT": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "GLD": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "SHY": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "VIX": {
+            "type": "number",
+            "minimum": 0
+          },
+          "IRX": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

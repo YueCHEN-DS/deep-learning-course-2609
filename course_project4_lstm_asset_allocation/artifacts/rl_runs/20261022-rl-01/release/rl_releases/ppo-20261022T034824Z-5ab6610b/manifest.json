@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "release_id": "ppo-20261022T034824Z-5ab6610b",
+  "created_at": "2026-10-22T03:48:24.192479+00:00",
+  "model_kind": "ppo",
+  "asset_order": [
+    "QQQ",
+    "SPY",
+    "IWM",
+    "IEF",
+    "TLT",
+    "GLD",
+    "SHY",
+    "CASH"
+  ],
+  "metrics": {
+    "mean_log_wealth": 0.3187955999535173,
+    "geometric_mean_final_value": 13754.7015000834,
+    "max_drawdown": 0.11540556166940152,
+    "qualifies": true,
+    "phases": [
+      {
+        "phase": 0,
+        "total_return": 0.38407716063748043,
+        "final_value": 13840.77150325302,
+        "cagr": 0.11475195901913415,
+        "annualized_volatility": 0.0752517177854795,
+        "sharpe": 1.4815852689065605,
+        "max_drawdown": 0.10972047544811592
+      },
+      {
+        "phase": 1,
+        "total_return": 0.39029944924856985,
+        "final_value": 13902.994388900317,
+        "cagr": 0.1165876872047904,
+        "annualized_volatility": 0.07816086990407253,
+        "sharpe": 1.4503783859170674,
+        "max_drawdown": 0.10499624113941619
+      },
+      {
+        "phase": 2,
+        "total_return": 0.35602366224830306,
+        "final_value": 13560.236824546302,
+        "cagr": 0.10744866956670518,
+        "annualized_volatility": 0.07826778544832794,
+        "sharpe": 1.3434618580104902,
+        "max_drawdown": 0.11540556166940152
+      },
+      {
+        "phase": 3,
+        "total_return": 0.3585087115177399,
+        "final_value": 13585.087013960612,
+        "cagr": 0.10827986495681086,
+        "annualized_volatility": 0.07786859392263867,
+        "sharpe": 1.3595829591050552,
+        "max_drawdown": 0.11197902476608779
+      },
+      {
+        "phase": 4,
+        "total_return": 0.37944327866102934,
+        "final_value": 13794.432581057226,
+        "cagr": 0.11414186281005567,
+        "annualized_volatility": 0.07906889651998983,
+        "sharpe": 1.406825356753329,
+        "max_drawdown": 0.10154191002231538
+      },
+      {
+        "phase": 5,
+        "total_return": 0.35707951192011755,
+        "final_value": 13570.79491698057,
+        "cagr": 0.10819162889570277,
+        "annualized_volatility": 0.07710362086188267,
+        "sharpe": 1.3712267390135435,
+        "max_drawdown": 0.11444791110116859
+      },
+      {
+        "phase": 6,
+        "total_return": 0.396626143511863,
+        "final_value": 13966.261331061873,
+        "cagr": 0.11912159371390563,
+        "annualized_volatility": 0.07638904162151597,
+        "sharpe": 1.5117850205901213,
+        "max_drawdown": 0.09072470459162152
+      },
+      {
+        "phase": 7,
+        "total_return": 0.3718153948070566,
+        "final_value": 13718.153743654142,
+        "cagr": 0.11254250507099917,
+        "annualized_volatility": 0.07592530924373511,
+        "sharpe": 1.4428626968353206,
+        "max_drawdown": 0.10431966949730609
+      },
+      {
+        "phase": 8,
+        "total_return": 0.3913219878648406,
+        "final_value": 13913.219878648406,
+        "cagr": 0.11802133298093431,
+        "annualized_volatility": 0.07572737478835082,
+        "sharpe": 1.5112857767363046,
+        "max_drawdown": 0.09629380684099098
+      },
+      {
+        "phase": 9,
+        "total_return": 0.3711511892679693,
+        "final_value": 13711.511688362245,
+        "cagr": 0.11267878565981504,
+        "annualized_volatility": 0.07525530971112813,
+        "sharpe": 1.4566260792146117,
+        "max_drawdown": 0.09673299960559456
+      },
+      {
+        "phase": 10,
+        "total_return": 0.3951899337381426,
+        "final_value": 13951.899233431675,
+        "cagr": 0.11940878263412413,
+        "annualized_volatility": 0.07676943085999706,
+        "sharpe": 1.507958206736442,
+        "max_drawdown": 0.09622419283370809
+      },
+      {
+        "phase": 11,
+        "total_return": 0.40876168673144453,
+        "final_value": 14087.61676235352,
+        "cagr": 0.12326069565777265,
+        "annualized_volatility": 0.07804663599001299,
+        "sharpe": 1.5285636499674915,
+        "max_drawdown": 0.09727202036751936
+      },
+      {
+        "phase": 12,
+        "total_return": 0.3706491278580195,
+        "final_value": 13706.491278580195,
+        "cagr": 0.11302077240431196,
+        "annualized_volatility": 0.07549850923892597,
+        "sharpe": 1.4563009861684622,
+        "max_drawdown": 0.09980794070296006
+      },
+      {
+        "phase": 13,
+        "total_return": 0.3647820493165721,
+        "final_value": 13647.820493165722,
+        "cagr": 0.1115588450993148,
+        "annualized_volatility": 0.07637168051683854,
+        "sharpe": 1.4233182465530676,
+        "max_drawdown": 0.10558666964694108
+      },
+      {
+        "phase": 14,
+        "total_return": 0.36112074598415544,
+        "final_value": 13611.207459841555,
+        "cagr": 0.11070119405305534,
+        "annualized_volatility": 0.0752352154950337,
+        "sharpe": 1.4334331399418616,
+        "max_drawdown": 0.10643803179978706
+      },
+      {
+        "phase": 15,
+        "total_return": 0.362786440056833,
+        "final_value": 13627.864502103832,
+        "cagr": 0.1113223866694284,
+        "annualized_volatility": 0.07511524370417189,
+        "sharpe": 1.4430512626415446,
+        "max_drawdown": 0.10710441275402849
+      },
+      {
+        "phase": 16,
+        "total_return": 0.35113707776638114,
+        "final_value": 13511.370878331369,
+        "cagr": 0.10822786950258467,
+        "annualized_volatility": 0.07691656971013767,
+        "sharpe": 1.374791752299602,
+        "max_drawdown": 0.11254134617083789
+      },
+      {
+        "phase": 17,
+        "total_return": 0.3569245168554769,
+        "final_value": 13569.24516855477,
+        "cagr": 0.11000346222254453,
+        "annualized_volatility": 0.076359346123847,
+        "sharpe": 1.4052363445454794,
+        "max_drawdown": 0.11350671033538073
+      },
+      {
+        "phase": 18,
+        "total_return": 0.388021584921737,
+        "final_value": 13880.215745801703,
+        "cagr": 0.11880713523773312,
+        "annualized_volatility": 0.07693944431607957,
+        "sharpe": 1.497928046058313,
+        "max_drawdown": 0.11113028728042018
+      },
+      {
+        "phase": 19,
+        "total_return": 0.37349967778016047,
+        "final_value": 13734.996880135306,
+        "cagr": 0.11495029541278945,
+        "annualized_volatility": 0.07641906421942966,
+        "sharpe": 1.462398109118437,
+        "max_drawdown": 0.11387522243370485
+      },
+      {
+        "phase": 20,
+        "total_return": 0.3976984354900781,
+        "final_value": 13976.984250764133,
+        "cagr": 0.12182205436041627,
+        "annualized_volatility": 0.07666226871991434,
+        "sharpe": 1.5381817855009308,
+        "max_drawdown": 0.1094704952578337
+      }
+    ],
+    "improved_vs_frozen_ensemble": false,
+    "baseline_comparisons": {
+      "frozen_ensemble": {
+        "delta_mean_log_wealth": -0.32013433746240255,
+        "improved": false
+      },
+      "qqq_buy_hold": {
+        "delta_mean_log_wealth": -0.34177556433919215,
+        "improved": false
+      },
+      "equal_weight": {
+        "delta_mean_log_wealth": -0.025853268473577773,
+        "improved": false
+      },
+      "simple_score": {
+        "delta_mean_log_wealth": -0.11145465794613657,
+        "improved": false
+      }
+    }
+  },
+  "qualification": {
+    "risk_qualified": true,
+    "max_drawdown": 0.11540556166940152,
+    "max_drawdown_limit": 0.25,
+    "improved_vs_frozen_ensemble": false,
+    "role": "final_champion"
+  },
+  "provenance": {
+    "source_data_sha256": "09e916785f44fb9c4c9356d8a1999baafd6481f6e8b4c7a05a72b1edb29ac274",
+    "released_data_sha256": "09e916785f44fb9c4c9356d8a1999baafd6481f6e8b4c7a05a72b1edb29ac274",
+    "package_manifest_sha256": "0c89cf8cb4ae345e7762af1480f980e62d894d98c721baf394416de7aa46d4b8",
+    "code_files_sha256": {
+      "src/rl/train.py": "eeee089930c0357d49e57131ff1dbd0febde479c783ae1952c1484286591e12f",
+      "src/rl/signals.py": "679c1c422a9257f564a37642213add3b4b635829c8985ff36f6d7e23e74d1f6b",
+      "src/rl/environment.py": "111c36091d9c79835929ed2384908c8666f1a350a7114d1afe2ff8b58226d68c",
+      "src/rl/common.py": "88b76be4e7209f53ac4fe534651c6267b424b6e357e1ab0a8f3458f8584e2c85",
+      "src/rl/registry.py": "ea2385b5c553dc3c9686d624f2ecfdf69f16519018c53b0380475685c0a0f279",
+      "src/ensemble.py": "685e70be6b92753d227eaeaea48098991a8cf71110ab52c6bf9591600d416afc",
+      "src/features.py": "5072915baee676572ef7264b70f7132d8a2130e904399f496094ec083d5b9967",
+      "src/allocation.py": "1f85e05929aa17a98bfe775160ba6bd38c8e942708d0dadd66b2a26d6c179d37",
+      "src/dataset.py": "7f202769a10276b989c9bdab64ef57423b43d2489d621025c638ff15b9f7a1ed",
+      "src/models.py": "fac50dcae329da5e74602664dce754bb4d132170312c7344faade85c63e165fe",
+      "starter/rl_server.py": "a3db256f0fa9212aa4a5fe8e8a8412b81a4fbebf7fa2f7b52c1c2459b288a321",
+      "starter/server_template.py": "be1cf3bc31c9b2228e488d294055364053fda7beda634af66ff206d0bde047bc"
+    }
+  },
+  "files": {
+    "actor.pt": "af94647c4e3e72152b6e9143d40b118c016e95071d9c78ebf99733e4ea8c1b91",
+    "policy.json": "18de76b5990e6f39be82589b627f09a28220d72eb6a1bbcda412907eb42b40c7",
+    "signals/bundle_complete.json": "096cb1c3ef30c970a843a13da625c4a85e0ac62ebbc99954940fe979e6d1c450",
+    "signals/bundle_config.json": "e1bffa06a89545e5b2c973ba1f51a2103eb90f4954f0c73e819c2c55ce9de326",
+    "signals/crash_gatekeeper.pkl": "1ca120f2a399ff92bf9f96e8a62758e49bea92ed74ef88a5757dd5301078e216",
+    "signals/fit_request.json": "3ece3d7d3f837d259c15fda83210249b70eb7e192f214515778bc4f84f308131",
+    "signals/neural_GLD.pt": "809bb4d398409734e08a4f354d9f1b40f096a6a2809c38b95155d953848c17bf",
+    "signals/neural_IEF.pt": "269f1625ff2d7a8edd027855e8266e6bf4401de2b97824f69964ad3220a0c70c",
+    "signals/neural_IWM.pt": "b3bf3e8ab033a8448f21a8510a16ca2bbe582df4a805be1d3590297d060b092d",
+    "signals/neural_QQQ.pt": "9d46a822b98993cf5894a933e6a3a84cc429820e19f88dcf8dba26ecf9339b93",
+    "signals/neural_SHY.pt": "8ec26c738d4c6d5223de5b33546898bdf9cb5b6a0caf83070671ae62ea052295",
+    "signals/neural_SPY.pt": "f296b8ba73fc5c0b3a23025093ec27e54ab785b3541c787e14401e3ca9763360",
+    "signals/neural_TLT.pt": "058e2c83206a2f2e3617be4f659cb35ecf8816572ee3232aac4a9a2f42ca7f2e",
+    "signals/scaler.json": "90d04beb124819993b15d4edd7f2b0cc549eb31ca5de99ed4d5565bb6c626ac4",
+    "signals/tabular_specialists.pkl": "d7139dd36d213bdf356791c0f5a7cdd37920618e17b1e58bc81a331ca19f2bc2",
+    "signals/training_history/GLD.json": "6e5dd6f6821a6c42cc00d53037cd3d85e73dadac67b11b97d1176011f2afb875",
+    "signals/training_history/IEF.json": "28b2a3a289860683c1de8b47b75cc6fde2519867d9181c57f981606875a5fd60",
+    "signals/training_history/IWM.json": "a6ae3e6dc7e811dc962f7852f54299ecfcf3eb1a3ebc305b1f5d1298b17532a5",
+    "signals/training_history/QQQ.json": "fd017eb70d77859f66fa7008460fa2856931a16d3f73a77b09de4514400da8bf",
+    "signals/training_history/SHY.json": "2fd6c030454cf3c4fedaf2554d28fd75622704a81074e9e7b7fb324c48ce7f8c",
+    "signals/training_history/SPY.json": "66145854379209c0e0ff3fd5b3ccc4dd4f0ceb44b68b41f1d0c77cc38c034a21",
+    "signals/training_history/TLT.json": "c6f264ca75e0e3824e116c712dbe056438424a868ec620b777c732eda8ffe655"
+  }
+}

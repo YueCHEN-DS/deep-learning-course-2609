@@ -1,0 +1,5 @@
+Strategy,Final Value ($),Total Return (%),CAGR (%),Annualized Vol (%),Sharpe (rf=0),Max Drawdown (%),Calmar Ratio
+QQQ Buy & Hold,"$13,383.87",33.84%,10.26%,23.78%,0.43,-35.12%,0.29
+Equal Weight (1/7),"$10,427.05",4.27%,1.41%,10.64%,0.13,-21.74%,0.06
+LSTM Strategy,"$10,367.65",3.68%,1.22%,8.64%,0.14,-12.32%,0.10
+Non-Neural Strategy,"$8,902.14",-10.98%,-3.82%,8.41%,-0.45,-23.45%,-0.16
