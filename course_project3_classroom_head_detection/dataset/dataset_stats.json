@@ -1,0 +1,26 @@
+{
+  "counts": {
+    "general/train": {
+      "images": 240,
+      "heads": 4154
+    },
+    "classroom/train": {
+      "images": 700,
+      "heads": 23114
+    },
+    "classroom/val": {
+      "images": 150,
+      "heads": 4814
+    },
+    "general/val": {
+      "images": 60,
+      "heads": 1225
+    },
+    "classroom/test": {
+      "images": 150,
+      "heads": 4724
+    }
+  },
+  "total_images": 1300,
+  "total_heads": 38031
+}

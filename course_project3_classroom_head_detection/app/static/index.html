@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classroom Head Detection & Annotation Platform</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="brand-badge">PRO v2.0</div>
+        <h1>Classroom Head Detection Platform</h1>
+        <span id="hardwareBadge" class="hardware-badge">Detecting Device...</span>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="header-tabs">
+        <button class="tab-btn active" data-tab="inference">⚡ Model Playground</button>
+        <button class="tab-btn" data-tab="annotate">✏️ Annotation Studio</button>
+        <button class="tab-btn" data-tab="camera">📹 Web Camera Live</button>
+        <button class="tab-btn" data-tab="benchmark">📊 Task 5 Benchmark</button>
+        <a href="presentation.html" target="_blank" class="tab-btn" style="text-decoration: none; color: #38bdf8; display: inline-flex; align-items: center; gap: 4px;">📑 Slides ↗</a>
+        <button id="authBtn" class="auth-status-btn" title="Click to lock session or change passcode">🔒 Authorized</button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: INFERENCE & TESTING PLAYGROUND / COMPARISON STUDIO -->
+    <div id="tab-inference" class="tab-content active">
+      <div class="toolbar">
+        <div class="toolbar-section">
+          <!-- Mode Switcher: Single Model vs Dual Compare -->
+          <div class="view-mode-toggle">
+            <button id="modeSingleBtn" class="mode-toggle-btn active" title="Test single model">⚡ Single Model</button>
+            <button id="modeCompareBtn" class="mode-toggle-btn" title="Compare My Model vs Colleague's Model side-by-side">⚔️ Dual Model Compare</button>
+          </div>
+
+          <!-- Single Model Selector -->
+          <div id="singleModelSection" class="toolbar-subgroup">
+            <label for="inferModelSelect" class="control-label">Model:</label>
+            <select id="inferModelSelect">
+              <option value="final_classroom_model.pt" selected>👤 My Trained Model (Champion - AP50 88.1%)</option>
+              <option value="optimized_classroom_model.pt">🤝 Colleague's Optimized Model (AP50 89.0%)</option>
+              <option value="head_baseline.pt">📦 Baseline Detector (General - AP50 45.2%)</option>
+            </select>
+          </div>
+
+          <!-- Dual Compare Tag -->
+          <div id="compareModelSection" class="toolbar-subgroup hidden">
+            <span class="compare-tag-label">Comparing: <b class="text-green">👤 My Model</b> vs <b class="text-purple">🤝 Colleague</b></span>
+          </div>
+
+          <label for="inferSplitSelect" class="control-label">Split:</label>
+          <select id="inferSplitSelect">
+            <option value="classroom/test" selected>Classroom Test (150 images)</option>
+            <option value="classroom/val">Classroom Val (150 images)</option>
+            <option value="classroom/train">Classroom Train (700 images)</option>
+            <option value="general/train">General Train (240 images)</option>
+          </select>
+        </div>
+
+        <div class="toolbar-section slider-section">
+          <div class="slider-group">
+            <span class="control-label">Confidence: <b id="confVal" class="font-mono text-accent">0.25</b></span>
+            <input type="range" id="confSlider" min="0.05" max="0.95" step="0.05" value="0.25">
+          </div>
+          <div class="slider-group">
+            <span class="control-label">IoU / NMS: <b id="iouVal" class="font-mono text-accent">0.45</b></span>
+            <input type="range" id="iouSlider" min="0.10" max="0.90" step="0.05" value="0.45">
+          </div>
+        </div>
+
+        <div class="toolbar-section">
+          <button id="runInferenceBtn" class="btn btn-accent">⚡ Run Detection</button>
+          <label class="btn btn-secondary upload-btn">
+            📁 Upload Image
+            <input type="file" id="uploadInput" accept="image/*" style="display:none;">
+          </label>
+        </div>
+
+        <div id="singleMetricsSection" class="toolbar-section metrics-section">
+          <div class="metric-pill">Count: <span id="inferCount" class="font-mono metric-num">0</span></div>
+          <div class="metric-pill">Speed: <span id="inferLatency" class="font-mono metric-num">0 ms</span></div>
+          <div class="metric-pill">FPS: <span id="inferFps" class="font-mono metric-num">0</span></div>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <!-- Viewport Container -->
+        <div id="inferViewportContainer" class="viewport-container">
+          <!-- Mode A: Single Model Viewport -->
+          <div id="inferSingleViewport" class="viewport">
+            <canvas id="inferCanvas"></canvas>
+            <div id="inferCountBadge" class="viewport-count-badge">
+              <span class="count-dot"></span>
+              <span class="count-label">Count:</span>
+              <span id="inferCountVal" class="count-number">0</span>
+            </div>
+          </div>
+
+          <!-- Mode B: Dual Model Comparison Viewport -->
+          <div id="inferCompareViewport" class="compare-viewport hidden">
+            <!-- Left Pane: User Model -->
+            <div class="compare-pane compare-pane-left">
+              <div class="compare-pane-header">
+                <span class="model-role-badge role-user">👤 My Trained Model</span>
+                <span class="model-file-tag font-mono">final_classroom_model.pt</span>
+                <div class="compare-pane-stats">
+                  <span class="pane-stat">Count: <b id="compareCountA" class="text-green font-mono">0</b></span>
+                  <span class="pane-stat">Speed: <b id="compareLatencyA" class="font-mono">0 ms</b></span>
+                </div>
+              </div>
+              <div id="compareBoxA" class="compare-canvas-box">
+                <canvas id="compareCanvasA"></canvas>
+              </div>
+            </div>
+
+            <!-- VS Divider -->
+            <div class="compare-divider">
+              <div class="compare-vs-badge">VS</div>
+            </div>
+
+            <!-- Right Pane: Colleague Model -->
+            <div class="compare-pane compare-pane-right">
+              <div class="compare-pane-header">
+                <span class="model-role-badge role-colleague">🤝 Colleague's Optimized</span>
+                <span class="model-file-tag font-mono">optimized_classroom_model.pt</span>
+                <div class="compare-pane-stats">
+                  <span class="pane-stat">Count: <b id="compareCountB" class="text-purple font-mono">0</b></span>
+                  <span class="pane-stat">Speed: <b id="compareLatencyB" class="font-mono">0 ms</b></span>
+                </div>
+              </div>
+              <div id="compareBoxB" class="compare-canvas-box">
+                <canvas id="compareCanvasB"></canvas>
+              </div>
+            </div>
+
+            <!-- Floating Delta Summary Banner -->
+            <div id="compareDeltaBanner" class="compare-delta-banner">
+              <div class="delta-item">
+                <span class="delta-label">Count Delta:</span>
+                <span id="deltaCountVal" class="delta-val text-accent">+0 heads</span>
+              </div>
+              <div class="delta-divider">|</div>
+              <div class="delta-item">
+                <span class="delta-label">Speedup:</span>
+                <span id="deltaSpeedVal" class="delta-val text-green">0%</span>
+              </div>
+              <div class="delta-divider">|</div>
+              <div class="delta-item">
+                <span class="delta-label">IoU Agreement:</span>
+                <span id="deltaAgreementVal" class="delta-val text-purple">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="sidebar">
+          <div class="sidebar-header">
+            <h3>Select Dataset Image</h3>
+            <input type="text" id="inferSearchInput" placeholder="Search (e.g. img_000007)..." class="search-box">
+          </div>
+          <ul id="inferImageList" class="image-list"></ul>
+          <div class="sidebar-shortcuts">
+            <h4>Display Legend</h4>
+            <div class="legend-row"><span class="legend-dot green"></span> Green = My Trained Model</div>
+            <div class="legend-row"><span class="legend-dot purple"></span> Purple = Colleague's Model</div>
+            <div class="legend-row"><span class="legend-dot cyan"></span> Cyan = Ground Truth (Reference)</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- TAB 2: ANNOTATION STUDIO (TASKS 1 & 2) -->
+    <div id="tab-annotate" class="tab-content">
+      <div class="toolbar">
+        <div class="toolbar-section image-info">
+          <div class="info-item">
+            <span class="info-label">Split:</span>
+            <select id="splitSelect">
+              <option value="classroom/train" selected>Classroom Train (700 images)</option>
+              <option value="classroom/val">Classroom Val (150 images)</option>
+              <option value="classroom/test">Classroom Test (150 images)</option>
+              <option value="general/train">General Train (240 images)</option>
+            </select>
+          </div>
+          <div class="info-item">
+            <span class="info-label">File:</span>
+            <span id="fileName" class="info-value font-mono">Loading...</span>
+          </div>
+          <div class="info-item">
+            <span id="boxCountBadge" class="badge badge-primary">0 heads</span>
+          </div>
+          <div class="info-item">
+            <span id="labelStatusBadge" class="badge badge-neutral">Original</span>
+          </div>
+        </div>
+
+        <div class="toolbar-section">
+          <button id="prevBtn" class="btn btn-secondary">◀ Prev</button>
+          <span id="navCounter" class="nav-counter">Image 1 / 700</span>
+          <button id="nextBtn" class="btn btn-secondary">Next ▶</button>
+        </div>
+
+        <div class="toolbar-section zoom-controls">
+          <button id="zoomOutBtn" class="btn btn-icon">−</button>
+          <span id="zoomLevelText" class="zoom-text font-mono">100%</span>
+          <button id="zoomInBtn" class="btn btn-icon">+</button>
+          <button id="fitScreenBtn" class="btn btn-small">Fit</button>
+        </div>
+
+        <div class="toolbar-section action-buttons">
+          <button id="deleteBoxBtn" class="btn btn-danger" disabled>🗑 Delete Box</button>
+          <button id="saveBtn" class="btn btn-success">💾 Save Labels</button>
+          <button id="exportBtn" class="btn btn-secondary">⬇ Export YOLO</button>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <div id="viewport" class="viewport">
+          <canvas id="annotationCanvas"></canvas>
+        </div>
+        <aside class="sidebar">
+          <div class="sidebar-header">
+            <h3>Image Gallery</h3>
+            <input type="text" id="searchInput" placeholder="Search filename..." class="search-box">
+          </div>
+          <ul id="imageList" class="image-list"></ul>
+          <div class="sidebar-shortcuts">
+            <h4>Annotation Shortcuts</h4>
+            <ul>
+              <li><kbd>Click + Drag</kbd> on empty canvas : Draw head box</li>
+              <li><kbd>Click</kbd> on box : Select & show 8 resize handles</li>
+              <li><kbd>Delete</kbd> : Delete selected box</li>
+              <li><kbd>Mouse Wheel</kbd> : Zoom centered at cursor</li>
+              <li><kbd>Space + Drag</kbd> : Pan viewport</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- TAB 3: WEBCAM LIVE DETECTION (TASK 6) -->
+    <div id="tab-camera" class="tab-content">
+      <div class="camera-layout">
+        <div class="camera-controls-card">
+          <h2>Webcam Real-Time Inference (Task 6)</h2>
+          <p class="card-desc">Streams live video frames to the model for real-time bounding box prediction and FPS measurement.</p>
+          
+          <div style="margin: 12px 0 16px 0;">
+            <label for="camModelSelect" class="control-label" style="display:block; margin-bottom: 6px; font-weight: 500;">Inference Model:</label>
+            <select id="camModelSelect" style="width: 100%; padding: 8px 12px; font-size: 13px;">
+              <option value="final_classroom_model.pt" selected>👤 My Trained Model (Champion - AP50 88.1%)</option>
+              <option value="optimized_classroom_model.pt">🤝 Colleague's Optimized Model (AP50 89.0%)</option>
+              <option value="head_baseline.pt">📦 Baseline Detector (General - AP50 45.2%)</option>
+            </select>
+          </div>
+
+          <div class="camera-btn-group">
+            <button id="startCamBtn" class="btn btn-success btn-lg">▶ Start Camera</button>
+            <button id="stopCamBtn" class="btn btn-danger btn-lg" disabled>⏹ Stop Camera</button>
+            <button id="snapCamBtn" class="btn btn-accent btn-lg" disabled>📷 Snapshot Frame</button>
+          </div>
+
+          <div class="camera-stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Frame Rate</span>
+              <span id="camFpsText" class="stat-value font-mono">0.0 FPS</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Heads In Frame</span>
+              <span id="camCountText" class="stat-value font-mono">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Inference Latency</span>
+              <span id="camLatencyText" class="stat-value font-mono">0 ms</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="camera-feed-container">
+          <video id="webcamVideo" autoplay playsinline muted style="display:none;"></video>
+          <canvas id="webcamCanvas"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: BENCHMARK RESULTS (TASK 5) -->
+    <div id="tab-benchmark" class="tab-content">
+      <div class="benchmark-container">
+        <div class="benchmark-header">
+          <h2>Task 5: Official Model Comparison Table</h2>
+          <p>Evaluated on the 150 fixed classroom test images across baseline, user fine-tuned champion, and colleague's optimized detector:</p>
+        </div>
+
+        <table class="benchmark-table">
+          <thead>
+            <tr>
+              <th>Evaluation Metric</th>
+              <th>Before Fine-Tuning (Baseline)</th>
+              <th>My Trained Model (User)</th>
+              <th>Colleague's Optimized Model</th>
+              <th>Delta (Colleague vs My Model)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Precision @ Confidence 0.25</strong></td>
+              <td>0.7891 (78.9%)</td>
+              <td>0.7800 (78.0%)</td>
+              <td><strong>0.7929 (79.3%)</strong></td>
+              <td><span class="badge badge-success">+1.29%</span></td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>Recall @ Confidence 0.25</strong></td>
+              <td>0.2447 (24.5%)</td>
+              <td>0.8696 (87.0%)</td>
+              <td><strong>0.8760 (87.6%)</strong></td>
+              <td><span class="badge badge-success">+0.64%</span></td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>AP50 (IoU = 0.50)</strong></td>
+              <td>0.4517 (45.2%)</td>
+              <td>0.8813 (88.1%)</td>
+              <td><strong>0.8900 (89.0%)</strong></td>
+              <td><span class="badge badge-success">+0.87% 🚀</span></td>
+            </tr>
+            <tr>
+              <td><strong>AP50 to 95 (COCO Metric)</strong></td>
+              <td>0.1366 (13.7%)</td>
+              <td>0.3772 (37.7%)</td>
+              <td><strong>0.3847 (38.5%)</strong></td>
+              <td><span class="badge badge-success">+0.75%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Latency per Image (MPS GPU)</strong></td>
+              <td>160.05 ms (6.2 FPS)</td>
+              <td>47.33 ms (21.1 FPS)</td>
+              <td><strong>34.84 ms (28.7 FPS)</strong></td>
+              <td><span class="badge badge-primary">-12.5 ms (26% faster ⚡)</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="comparison-gallery-section">
+          <h3>Five Test Comparison Examples (Before vs After)</h3>
+          <div id="comparisonGallery" class="comparison-gallery"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <!-- Security Passcode Access Modal -->
+  <div id="authModal" class="auth-modal-backdrop hidden">
+    <div class="auth-modal-card">
+      <div class="auth-modal-header">
+        <div class="auth-shield-icon">🛡️</div>
+        <h2>Access Passcode Required</h2>
+        <p>This platform is private. Please enter the access code to unlock GPU inference and annotation tools.</p>
+      </div>
+      <form id="authForm" class="auth-form">
+        <div class="auth-input-wrapper">
+          <input type="password" id="authCodeInput" placeholder="Enter security code..." autocomplete="current-password" autofocus required />
+          <button type="button" id="togglePasswordBtn" class="btn-pwd-eye" title="Toggle visibility">👁️</button>
+        </div>
+        <div id="authErrorMsg" class="auth-error-msg hidden"></div>
+        <button type="submit" id="submitAuthBtn" class="btn btn-primary btn-block">Unlock Platform</button>
+      </form>
+      <div class="auth-modal-footer">
+        <span>Protected Endpoint • Powered by RTX 5060 Ti GPU</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

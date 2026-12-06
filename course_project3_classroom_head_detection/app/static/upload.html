@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Isolated Storage Portal | WSL Direct Stream</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070913;
+      --card-bg: rgba(18, 24, 38, 0.72);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-hover: rgba(255, 255, 255, 0.14);
+      --primary: #38bdf8;
+      --primary-glow: rgba(56, 189, 248, 0.25);
+      --accent: #818cf8;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.12) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(129, 140, 248, 0.1) 0px, transparent 50%),
+        radial-gradient(at 50% 50%, rgba(15, 23, 42, 0.5) 0px, transparent 100%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 16px 64px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Header & Telemetry */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 8px;
+    }
+
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(14, 165, 233, 0.4);
+    }
+
+    .logo-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .title-area h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(to right, #f8fafc, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .title-area p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .telemetry-badges {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid var(--card-border);
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-auth-toggle {
+      cursor: pointer;
+      border-color: rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.1);
+      color: #38bdf8;
+      transition: all 0.2s;
+    }
+
+    .btn-auth-toggle:hover {
+      background: rgba(56, 189, 248, 0.2);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    /* 24-Hour Bandwidth Quota Card */
+    .quota-card {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quota-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quota-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+
+    .quota-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(30, 41, 59, 0.9);
+      border-radius: 9999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      position: relative;
+    }
+
+    .quota-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      transition: width 0.4s ease, background 0.4s ease;
+    }
+
+    .quota-breakdown {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+
+    /* Main Glass Card */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 32px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.25s ease;
+    }
+
+    /* Target Path Banner */
+    .target-banner {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      color: #93c5fd;
+    }
+
+    .target-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .disk-pill {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* Drop Zone */
+    .drop-zone {
+      border: 2px dashed rgba(56, 189, 248, 0.35);
+      border-radius: 16px;
+      padding: 48px 24px;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.35);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .drop-zone:hover, .drop-zone.dragover {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.08);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px var(--primary-glow);
+    }
+
+    .drop-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      transition: transform 0.25s ease;
+    }
+
+    .drop-zone:hover .drop-icon {
+      transform: scale(1.1);
+    }
+
+    .drop-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .drop-prompt {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-bottom: 6px;
+    }
+
+    .drop-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    #file-input {
+      display: none;
+    }
+
+    /* Queue & File List */
+    .file-queue {
+      margin-top: 24px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .queue-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid var(--card-border);
+      font-size: 0.88rem;
+    }
+
+    .queue-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .queue-name {
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 400px;
+    }
+
+    .queue-size {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Progress Bar */
+    .progress-section {
+      margin-top: 20px;
+      display: none;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(30, 41, 59, 0.8);
+      border-radius: 9999px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      background-size: 30px 30px;
+      background-image: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.2) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.2) 50%,
+        rgba(255, 255, 255, 0.2) 75%,
+        transparent 75%,
+        transparent
+      );
+      animation: progress-stripes 1s linear infinite;
+      border-radius: 9999px;
+      transition: width 0.15s ease;
+    }
+
+    @keyframes progress-stripes {
+      from { background-position: 0 0; }
+      to { background-position: 30px 0; }
+    }
+
+    /* Action Bar */
+    .action-bar {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      font-family: var(--font-sans);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+      color: #041226;
+      box-shadow: 0 4px 15px rgba(14, 165, 233, 0.35);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.5);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* History & File Table */
+    .history-card {
+      margin-top: 8px;
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .history-header h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .history-table th {
+      text-align: left;
+      padding: 10px 12px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--card-border);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .history-table td {
+      padding: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      vertical-align: middle;
+    }
+
+    .file-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .file-icon {
+      color: var(--primary);
+    }
+
+    .hash-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #64748b;
+      cursor: pointer;
+      padding: 2px 6px;
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.2s;
+    }
+
+    .hash-badge:hover {
+      color: #38bdf8;
+      border-color: #38bdf8;
+    }
+
+    /* CLI Accordion */
+    .cli-box {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .cli-title {
+      font-size: 0.78rem;
+      font-family: var(--font-sans);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .code-block {
+      background: #020617;
+      padding: 10px 14px;
+      border-radius: 8px;
+      color: #38bdf8;
+      overflow-x: auto;
+      user-select: all;
+    }
+
+    /* Password Gatekeeper Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 9, 19, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .modal-card {
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 20px;
+      padding: 36px 32px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 40px rgba(56, 189, 248, 0.15);
+      animation: modal-pop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modal-pop {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #38bdf8;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .modal-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.45;
+    }
+
+    .modal-input {
+      width: 100%;
+      background: #020617;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-family: var(--font-mono);
+      color: #fff;
+      text-align: center;
+      outline: none;
+      transition: all 0.2s;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+    }
+
+    .modal-input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+    }
+
+    .modal-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+      color: #041226;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .modal-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.4);
+    }
+
+    .modal-error {
+      color: var(--danger);
+      font-size: 0.8rem;
+      margin-top: 12px;
+      display: none;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 20px;
+      color: #fff;
+      font-size: 0.88rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      display: none;
+      animation: slide-up 0.3s ease;
+      z-index: 10000;
+    }
+
+    @keyframes slide-up {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Password Security Modal -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal-card">
+      <div class="modal-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <h2 class="modal-title">Access Passcode Required</h2>
+      <p class="modal-desc">This portal connects directly to the private WSL storage. Please enter the site password to unlock upload and download privileges.</p>
+      <input type="password" id="modal-passcode-input" class="modal-input" placeholder="Enter password" autofocus>
+      <button class="modal-btn" id="modal-unlock-btn" onclick="submitAuthCode()">Unlock Portal</button>
+      <div class="modal-error" id="modal-error-msg">Incorrect passcode. Access denied.</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-group">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+          </svg>
+        </div>
+        <div class="title-area">
+          <h1>Isolated Storage Portal</h1>
+          <p>Direct SSH reverse stream to WSL2 disk &bull; Protected Node</p>
+        </div>
+      </div>
+      <div class="telemetry-badges">
+        <div class="badge">
+          <span class="dot"></span>
+          <span>DESKTOP-205DILP</span>
+        </div>
+        <div class="badge" id="storage-pill">
+          <span>Storage: Checking...</span>
+        </div>
+        <button class="badge btn-auth-toggle" id="auth-status-btn" onclick="toggleAuthModal()">
+          <span>🔒 Authorized</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 24-Hour Bandwidth Quota Tracker -->
+    <section class="quota-card">
+      <div class="quota-header">
+        <div class="quota-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>24-Hour Transfer Quota</span>
+        </div>
+        <span id="quota-summary" style="font-family: var(--font-mono); font-size: 0.8rem; color: #cbd5e1;">
+          Calculating...
+        </span>
+      </div>
+      <div class="quota-track">
+        <div class="quota-bar" id="quota-bar"></div>
+      </div>
+      <div class="quota-breakdown">
+        <span id="quota-breakdown-text">Upload: 0 B &bull; Download: 0 B</span>
+        <span id="quota-remaining-text">Remaining: 50.00 GB</span>
+      </div>
+    </section>
+
+    <!-- Main Upload Card -->
+    <main class="card">
+      <div class="target-banner">
+        <div class="target-label">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Sandbox Storage: <strong id="target-path">isolated_uploads/files</strong></span>
+        </div>
+        <span class="disk-pill" id="free-space-badge">Loading...</span>
+      </div>
+
+      <!-- Drop Zone -->
+      <div class="drop-zone" id="drop-zone">
+        <input type="file" id="file-input" multiple>
+        <div class="drop-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+          </svg>
+        </div>
+        <div class="drop-prompt">Drag & Drop files here, or <span style="color:var(--primary); text-decoration: underline;">browse</span></div>
+        <div class="drop-hint">Supports videos (.mp4), weights (.pt, .safetensors), archives (.zip), images, and documents up to 10GB per file</div>
+      </div>
+
+      <!-- File Queue -->
+      <div class="file-queue" id="file-queue"></div>
+
+      <!-- Progress Section -->
+      <div class="progress-section" id="progress-section">
+        <div class="progress-meta">
+          <span id="progress-status">Streaming to WSL...</span>
+          <span id="progress-speed">0 MB/s</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Action Bar -->
+      <div class="action-bar">
+        <div style="font-size: 0.82rem; color: var(--text-muted); font-family: var(--font-mono);">
+          <span>Limit: 50GB / 24h &bull; Single file up to 10GB</span>
+        </div>
+        <button class="btn btn-primary" id="btn-upload" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+          </svg>
+          Upload to WSL
+        </button>
+      </div>
+
+      <!-- CLI / Curl Assistant -->
+      <div class="cli-box">
+        <div class="cli-title">
+          <span>CLI Authenticated Upload (cURL)</span>
+          <span style="cursor:pointer; color:var(--primary);" onclick="copyCliExample()">Copy Command</span>
+        </div>
+        <div class="code-block" id="cli-command">curl -H "X-Access-Code: [UPLOAD_PASSCODE]" -F "file=@/path/to/file.ext" https://your-domain.example/upload/api/file</div>
+      </div>
+    </main>
+
+    <!-- Upload History Table -->
+    <section class="card history-card">
+      <div class="history-header">
+        <h2>Uploaded Files in WSL Storage</h2>
+        <button class="badge" style="cursor:pointer;" onclick="fetchFileList()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+          </svg>
+          Refresh
+        </button>
+      </div>
+      <div style="overflow-x: auto;">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>File Name</th>
+              <th>Size</th>
+              <th>Uploaded At</th>
+              <th>SHA-256 Checksum</th>
+              <th style="text-align: right;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody">
+            <tr>
+              <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 24px;">
+                Loading upload records...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let currentAuthCode = localStorage.getItem('upload_portal_passcode') || '';
+    let selectedFiles = [];
+
+    const authModal = document.getElementById('auth-modal');
+    const modalPasscodeInput = document.getElementById('modal-passcode-input');
+    const modalErrorMsg = document.getElementById('modal-error-msg');
+    const authStatusBtn = document.getElementById('auth-status-btn');
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    const fileQueue = document.getElementById('file-queue');
+    const btnUpload = document.getElementById('btn-upload');
+    const progressSection = document.getElementById('progress-section');
+    const progressFill = document.getElementById('progress-fill');
+    const progressPercent = document.getElementById('progress-percent');
+    const progressSpeed = document.getElementById('progress-speed');
+    const progressStatus = document.getElementById('progress-status');
+    const historyTbody = document.getElementById('history-tbody');
+    const storagePill = document.getElementById('storage-pill');
+    const freeSpaceBadge = document.getElementById('free-space-badge');
+    const quotaBar = document.getElementById('quota-bar');
+    const quotaSummary = document.getElementById('quota-summary');
+    const quotaBreakdownText = document.getElementById('quota-breakdown-text');
+    const quotaRemainingText = document.getElementById('quota-remaining-text');
+
+    function checkAuthModal() {
+      if (!currentAuthCode) {
+        showAuthModal();
+      } else {
+        verifyPasscode(currentAuthCode).then(valid => {
+          if (!valid) showAuthModal();
+          else hideAuthModal();
+        });
+      }
+    }
+
+    function showAuthModal() {
+      authModal.style.display = 'flex';
+      modalPasscodeInput.value = '';
+      modalErrorMsg.style.display = 'none';
+      setTimeout(() => modalPasscodeInput.focus(), 100);
+      authStatusBtn.innerHTML = `<span>🔒 Locked</span>`;
+      authStatusBtn.style.color = '#f87171';
+    }
+
+    function hideAuthModal() {
+      authModal.style.display = 'none';
+      authStatusBtn.innerHTML = `<span>🔓 Authorized</span>`;
+      authStatusBtn.style.color = '#38bdf8';
+    }
+
+    function toggleAuthModal() {
+      if (currentAuthCode) {
+        if (confirm("Lock portal session? You will need to re-enter the password.")) {
+          currentAuthCode = '';
+          localStorage.removeItem('upload_portal_passcode');
+          document.cookie = "upload_auth=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+          showAuthModal();
+        }
+      } else {
+        showAuthModal();
+      }
+    }
+
+    modalPasscodeInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submitAuthCode();
+    });
+
+    async function verifyPasscode(code) {
+      try {
+        const res = await fetch('/upload/api/auth/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Access-Code': code },
+          body: JSON.stringify({ code: code })
+        });
+        const data = await res.json();
+        return data.valid === true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function submitAuthCode() {
+      const code = modalPasscodeInput.value.trim();
+      if (!code) return;
+      modalErrorMsg.style.display = 'none';
+      const valid = await verifyPasscode(code);
+      if (valid) {
+        currentAuthCode = code;
+        localStorage.setItem('upload_portal_passcode', code);
+        document.cookie = `upload_auth=${encodeURIComponent(code)}; max-age=2592000; path=/`;
+        hideAuthModal();
+        showToast('🔓 Portal unlocked successfully');
+        fetchStats();
+        fetchFileList();
+      } else {
+        modalErrorMsg.style.display = 'block';
+        modalPasscodeInput.select();
+      }
+    }
+
+    // Drag & Drop
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('dragover');
+    });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      if (e.dataTransfer.files.length) {
+        handleFileSelection(e.dataTransfer.files);
+      }
+    });
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length) {
+        handleFileSelection(fileInput.files);
+      }
+    });
+
+    function formatBytes(bytes) {
+      if (bytes === 0 || !bytes) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    function handleFileSelection(files) {
+      selectedFiles = Array.from(files);
+      renderQueue();
+    }
+
+    function renderQueue() {
+      if (selectedFiles.length === 0) {
+        fileQueue.style.display = 'none';
+        btnUpload.disabled = true;
+        return;
+      }
+      fileQueue.innerHTML = '';
+      selectedFiles.forEach((file, index) => {
+        const item = document.createElement('div');
+        item.className = 'queue-item';
+        item.innerHTML = `
+          <div class="queue-info">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+              <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+              <polyline points="13 2 13 9 20 9"></polyline>
+            </svg>
+            <span class="queue-name">${escapeHtml(file.name)}</span>
+            <span class="queue-size">${formatBytes(file.size)}</span>
+          </div>
+          <span style="cursor:pointer; color:var(--text-muted);" onclick="removeQueueItem(${index})">&times;</span>
+        `;
+        fileQueue.appendChild(item);
+      });
+      fileQueue.style.display = 'flex';
+      btnUpload.disabled = false;
+    }
+
+    window.removeQueueItem = function(idx) {
+      selectedFiles.splice(idx, 1);
+      renderQueue();
+    };
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Upload with real-time stream tracking
+    btnUpload.addEventListener('click', () => {
+      if (!selectedFiles.length) return;
+      if (!currentAuthCode) {
+        showAuthModal();
+        return;
+      }
+
+      const formData = new FormData();
+      selectedFiles.forEach(file => {
+        formData.append('file', file);
+      });
+
+      formData.append('code', currentAuthCode);
+
+      progressSection.style.display = 'block';
+      btnUpload.disabled = true;
+      progressStatus.textContent = 'Streaming payload to WSL disk...';
+
+      const xhr = new XMLHttpRequest();
+      let startTime = Date.now();
+
+      xhr.upload.addEventListener('progress', (e) => {
+        if (e.lengthComputable) {
+          const percent = Math.round((e.loaded / e.total) * 100);
+          progressFill.style.width = percent + '%';
+          progressPercent.textContent = percent + '%';
+
+          const elapsedSec = (Date.now() - startTime) / 1000;
+          if (elapsedSec > 0.3) {
+            const speed = e.loaded / elapsedSec;
+            progressSpeed.textContent = formatBytes(speed) + '/s (' + formatBytes(e.loaded) + ' / ' + formatBytes(e.total) + ')';
+          }
+        }
+      });
+
+      xhr.addEventListener('load', () => {
+        btnUpload.disabled = false;
+        try {
+          const resp = JSON.parse(xhr.responseText);
+          if (xhr.status === 200 && resp.status === 'success') {
+            showToast(`✅ Successfully uploaded ${resp.count} file(s) into WSL!`);
+            selectedFiles = [];
+            renderQueue();
+            progressSection.style.display = 'none';
+            fetchStats();
+            fetchFileList();
+          } else if (xhr.status === 401) {
+            showToast('🔒 Invalid access passcode', true);
+            showAuthModal();
+          } else if (xhr.status === 429) {
+            showToast('⚠️ ' + resp.error, true);
+            progressStatus.textContent = 'Quota limit reached';
+            fetchStats();
+          } else {
+            showToast('❌ Error: ' + (resp.error || 'Upload failed'), true);
+            progressStatus.textContent = 'Upload failed';
+          }
+        } catch (err) {
+          showToast('❌ Server error during upload', true);
+        }
+      });
+
+      xhr.addEventListener('error', () => {
+        btnUpload.disabled = false;
+        showToast('❌ Network error during upload', true);
+      });
+
+      xhr.open('POST', '/upload/api/file', true);
+      xhr.setRequestHeader('X-Access-Code', currentAuthCode);
+      xhr.send(formData);
+    });
+
+    // Stats & Quota Telemetry
+    async function fetchStats() {
+      try {
+        const headers = currentAuthCode ? { 'X-Access-Code': currentAuthCode } : {};
+        const res = await fetch('/upload/api/stats', { headers });
+        const data = await res.json();
+
+        if (data.disk) {
+          freeSpaceBadge.textContent = `${data.disk.free_human} Free`;
+          storagePill.innerHTML = `<span>Storage: <strong>${data.disk.free_human}</strong> free</span>`;
+        }
+        if (data.target_directory) {
+          document.getElementById('target-path').textContent = data.target_directory;
+        }
+
+        // Quota rendering
+        if (data.quota_24h) {
+          const q = data.quota_24h;
+          quotaSummary.textContent = `${q.total_used_human} / ${q.limit_human} (${q.percent_used}%)`;
+          quotaBar.style.width = Math.min(100, q.percent_used) + '%';
+          
+          if (q.percent_used >= 90) {
+            quotaBar.style.background = 'linear-gradient(90deg, #f87171, #ef4444)';
+          } else if (q.percent_used >= 70) {
+            quotaBar.style.background = 'linear-gradient(90deg, #fbbf24, #f59e0b)';
+          } else {
+            quotaBar.style.background = 'linear-gradient(90deg, #38bdf8, #818cf8)';
+          }
+
+          quotaBreakdownText.textContent = `Upload: ${q.upload_human} • Download: ${q.download_human}`;
+          quotaRemainingText.textContent = `Remaining: ${q.remaining_human}`;
+
+          if (q.quota_exceeded) {
+            btnUpload.disabled = true;
+            btnUpload.title = "24-hour quota limit reached (50 GB)";
+          }
+        }
+      } catch (e) {
+        console.warn('Stats fetch error:', e);
+      }
+    }
+
+    async function fetchFileList() {
+      try {
+        const headers = currentAuthCode ? { 'X-Access-Code': currentAuthCode } : {};
+        const res = await fetch('/upload/api/files', { headers });
+        if (res.status === 401) {
+          historyTbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 24px;">Please enter passcode to view uploaded files.</td></tr>`;
+          return;
+        }
+        const data = await res.json();
+        if (!data.items || data.items.length === 0) {
+          historyTbody.innerHTML = `
+            <tr>
+              <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 24px;">
+                No uploads recorded yet in this isolated storage.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        historyTbody.innerHTML = data.items.map(item => `
+          <tr>
+            <td>
+              <div class="file-cell">
+                <span class="file-icon">📄</span>
+                <div>
+                  <div style="font-weight: 500;">${escapeHtml(item.original_filename)}</div>
+                  <div style="font-size:0.72rem; color:var(--text-muted); font-family:var(--font-mono);">${escapeHtml(item.saved_filename)}</div>
+                </div>
+              </div>
+            </td>
+            <td style="font-family: var(--font-mono);">${item.size_human}</td>
+            <td style="color: var(--text-muted);">${new Date(item.uploaded_at).toLocaleString()}</td>
+            <td>
+              <span class="hash-badge" title="Click to copy SHA-256" onclick="copyText('${item.sha256}')">
+                ${item.sha256 ? item.sha256.substring(0, 12) + '...' : 'N/A'}
+              </span>
+            </td>
+            <td style="text-align: right;">
+              <a href="/upload/api/file/${item.id}/download?code=${encodeURIComponent(currentAuthCode)}" class="badge" style="text-decoration:none; color:var(--primary); cursor:pointer;">
+                Download
+              </a>
+            </td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        historyTbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--danger); padding: 16px;">Failed to load file records.</td></tr>`;
+      }
+    }
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.style.borderColor = isError ? 'var(--danger)' : 'var(--primary)';
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 3500);
+    }
+
+    window.copyText = function(text) {
+      navigator.clipboard.writeText(text);
+      showToast('📋 SHA-256 copied to clipboard!');
+    };
+
+    window.copyCliExample = function() {
+      const cmd = document.getElementById('cli-command').textContent;
+      navigator.clipboard.writeText(cmd);
+      showToast('📋 cURL command copied!');
+    };
+
+    checkAuthModal();
+    fetchStats();
+    fetchFileList();
+    setInterval(fetchStats, 15000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "device": "mps",
+  "baseline_model": "models/head_baseline.pt",
+  "my_trained_model": "models/final_classroom_model.pt",
+  "colleague_optimized_model": "models/optimized_classroom_model.pt",
+  "metrics": {
+    "Precision_0.25": {
+      "Baseline (Before)": 0.7891,
+      "My Trained Model": 0.7800,
+      "Colleague's Optimized Model": 0.7929
+    },
+    "Recall_0.25": {
+      "Baseline (Before)": 0.2447,
+      "My Trained Model": 0.8696,
+      "Colleague's Optimized Model": 0.8760
+    },
+    "AP50": {
+      "Baseline (Before)": 0.4517,
+      "My Trained Model": 0.8813,
+      "Colleague's Optimized Model": 0.8900
+    },
+    "AP50_to_95": {
+      "Baseline (Before)": 0.1366,
+      "My Trained Model": 0.3772,
+      "Colleague's Optimized Model": 0.3847
+    },
+    "Latency_ms": {
+      "Baseline (Before)": 160.05,
+      "My Trained Model": 47.33,
+      "Colleague's Optimized Model": 34.84
+    }
+  }
+}

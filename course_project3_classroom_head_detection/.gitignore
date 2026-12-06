@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Supplied dataset (instructor-provided; use your own copy)
+dataset/images/
+dataset/labels/
+dataset/labels_integrated/
+dataset/annotations_voc/
+dataset/boxes_pixels.csv
+
+# Training runs and local server state
+runs/
+*.log
+server.pid
+isolated_uploads/
+
+# Third-party / other people's checkpoints (not redistributable)
+models/head_baseline.pt
+models/optimized_classroom_model.pt
+yolov8n.pt
+
+# OS files
+.DS_Store

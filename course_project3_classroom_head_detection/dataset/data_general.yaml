@@ -1,0 +1,6 @@
+# Dataset root. Point this at the folder that holds images/ and labels/.
+path: .
+train: images/general/train
+val: images/general/val
+names:
+  0: head
