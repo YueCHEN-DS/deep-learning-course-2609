@@ -63,7 +63,7 @@ course_project3_classroom_head_detection/
 │   ├── baseline_samples/                # Baseline predictions on sample images
 │   ├── my_trained_samples/              # Fine-tuned predictions on the same images
 │   ├── finetuned_samples/               # Additional fine-tuned outputs
-│   └── inspection_screenshots/          # Before/after annotation screenshots (6 sampled)
+│   └── inspection_screenshots/          # Before/after annotation screenshots (5 sampled)
 └── dataset/
     ├── README.txt, classes.txt          # Dataset description and class list
     ├── data_classroom.yaml              # Classroom split config
